@@ -3,16 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hussun Bano | Bioinformatics &amp; Computational Biology</title>
-  <meta name="description" content="Portfolio of Hussun Bano, Bioinformatics graduate focused on computational biology, pharmacoinformatics, and AI-driven biomedical research across human diseases.">
+  <title>Hussun Bano | Biology, decoded with code</title>
+  <meta name="description" content="Hussun Bano: bioinformatician exploring protein dynamics, drug–target binding, and cancer genomics with code.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Hussun Bano | Bioinformatics &amp; Computational Biology">
-  <meta property="og:description" content="Bioinformatics graduate focused on computational biology, pharmacoinformatics, molecular dynamics analysis, and AI-driven biomedical research across human diseases.">
+  <meta property="og:title" content="Hussun Bano | Biology, decoded with code">
+  <meta property="og:description" content="Bioinformatician exploring protein dynamics, drug–target binding, and cancer genomics with code.">
   <meta property="og:image" content="images/profile.jpeg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Hussun Bano | Bioinformatics &amp; Computational Biology">
-  <meta name="twitter:description" content="Computational biology, pharmacoinformatics, MD trajectory analysis, and AI-driven biomedical research.">
-  <meta name="twitter:image" content="images/profile.jpeg">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23132A24'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='700' font-size='28'%3EHB%3C/text%3E%3Ccircle cx='52' cy='46' r='4' fill='%23F59E0B'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,720 +20,556 @@
     @custom-variant dark (&:where(.dark, .dark *));
   </style>
   <style>
-    :root {
-      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-      --font-display: 'Space Grotesk', system-ui, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-    }
-    body {
-      font-family: var(--font-sans);
-    }
-    h1, h2, h3, h4, .font-display {
-      font-family: var(--font-display);
-    }
-    .font-mono-tag {
-      font-family: var(--font-mono);
-    }
-    .editorial-grid-bg {
-      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-      background-size: 24px 24px;
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    h1, h2, h3, h4, .font-display { font-family: 'Space Grotesk', system-ui, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* Typewriter caret */
+    .caret { display: inline-block; width: 3px; height: 1em; background: #F59E0B; margin-left: 4px; vertical-align: -0.12em; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* Hero entrance */
+    .rise { opacity: 0; transform: translateY(16px); animation: rise .6s ease forwards; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+
+    /* Scroll cue */
+    .scroll-cue span { animation: cue 1.8s ease-in-out infinite; }
+    @keyframes cue { 0%, 100% { transform: translateY(0); opacity: .4; } 50% { transform: translateY(8px); opacity: 1; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .rise { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
+      .caret, .scroll-cue span { animation: none; }
     }
   </style>
 </head>
 <body class="bg-[#F6F6F2] text-stone-800 dark:bg-[#0F1715] dark:text-stone-100 antialiased transition-colors duration-200">
 
-  <!-- Top Announcement Bar -->
-  <div class="bg-[#132A24] text-stone-100 text-xs py-2 px-4 text-center tracking-wide border-b border-emerald-900/60">
-    <span class="font-mono-tag uppercase text-amber-400 mr-2">&#9679; Open to Collaborations</span>
-    Computational Biology &bull; Pharmacoinformatics &bull; AI-Driven Biomedical Research
-  </div>
-
   <!-- Navbar -->
-  <header class="navbar bg-white/90 dark:bg-[#13201D]/90 backdrop-blur border-b border-stone-200 dark:border-emerald-950 sticky top-0 z-50 px-4 lg:px-10">
-    <div class="navbar-start">
-      <div class="dropdown">
-        <div tabindex="0" role="button" class="btn btn-ghost lg:hidden" aria-label="Open navigation menu">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+    <div class="navbar max-w-6xl mx-auto px-4 lg:px-6">
+      <div class="navbar-start">
+        <div class="dropdown">
+          <div tabindex="0" role="button" class="btn btn-ghost lg:hidden text-white nav-link" aria-label="Open navigation menu">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+          </div>
+          <ul tabindex="0" class="menu menu-sm dropdown-content bg-base-100 text-stone-800 rounded-box z-50 mt-3 w-52 p-2 shadow-xl">
+            <li><a href="#story">My Story</a></li>
+            <li><a href="#questions">Questions</a></li>
+            <li><a href="#lab">Lab Case Study</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#toolkit">Toolkit</a></li>
+            <li><a href="#now">Now</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
         </div>
-        <ul tabindex="0" class="menu menu-sm dropdown-content bg-base-100 rounded-box z-50 mt-3 w-56 p-2 shadow-xl border border-stone-200">
-          <li><a href="#focus">Focus Areas</a></li>
-          <li><a href="#about">About</a></li>
+        <a href="#" class="btn btn-ghost text-lg font-display font-bold text-white nav-link gap-0"><span>Hussun Bano<span class="text-amber-500">.</span></span></a>
+      </div>
+      <div class="navbar-center hidden lg:flex">
+        <ul class="menu menu-horizontal gap-1 text-sm font-medium text-stone-200 nav-link">
+          <li><a href="#story">Story</a></li>
+          <li><a href="#questions">Questions</a></li>
+          <li><a href="#lab">Lab</a></li>
           <li><a href="#projects">Projects</a></li>
-          <li><a href="#research">Research &amp; Plots</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#awards">Awards &amp; Seminars</a></li>
-          <li><a href="#volunteering">Volunteering</a></li>
+          <li><a href="#toolkit">Toolkit</a></li>
+          <li><a href="#now">Now</a></li>
         </ul>
       </div>
-      <a href="#" class="btn btn-ghost text-lg md:text-xl font-display font-bold tracking-tight">
-        Hussun Bano<span class="text-amber-600">.</span>
-      </a>
-    </div>
-
-    <div class="navbar-center hidden lg:flex">
-      <ul class="menu menu-horizontal px-1 font-medium text-sm gap-1">
-        <li><a href="#about" class="hover:text-emerald-700 dark:hover:text-amber-400">About</a></li>
-        <li><a href="#projects" class="hover:text-emerald-700 dark:hover:text-amber-400">Projects</a></li>
-        <li><a href="#research" class="hover:text-emerald-700 dark:hover:text-amber-400">Research</a></li>
-        <li><a href="#education" class="hover:text-emerald-700 dark:hover:text-amber-400">Education</a></li>
-        <li><a href="#skills" class="hover:text-emerald-700 dark:hover:text-amber-400">Skills</a></li>
-        <li><a href="#awards" class="hover:text-emerald-700 dark:hover:text-amber-400">Awards</a></li>
-        <li><a href="#volunteering" class="hover:text-emerald-700 dark:hover:text-amber-400">Volunteering</a></li>
-      </ul>
-    </div>
-
-    <div class="navbar-end gap-2">
-      <button id="theme-toggle" class="btn btn-ghost btn-sm btn-circle" aria-label="Toggle dark mode" title="Toggle theme">
-        <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-        </svg>
-        <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-        </svg>
-      </button>
-      <a href="mailto:hussunbano2021@gmail.com" class="btn btn-sm bg-[#C86428] hover:bg-[#AE531E] text-white border-none hidden sm:inline-flex">
-        Contact Me
-      </a>
+      <div class="navbar-end gap-2">
+        <button id="theme-toggle" class="btn btn-ghost btn-sm btn-circle text-white nav-link" aria-label="Toggle dark mode">
+          <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+          <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+        </button>
+        <a href="#contact" class="btn btn-sm bg-[#C86428] hover:bg-[#AE531E] text-white border-none">Say hello</a>
+      </div>
     </div>
   </header>
 
-  <!-- Full-Width Editorial Hero Banner -->
-  <section class="relative bg-[#132A24] text-stone-100 editorial-grid-bg overflow-hidden">
-    <div class="max-w-6xl mx-auto px-6 py-16 md:py-24 flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
-      <div class="shrink-0 relative">
-        <div class="absolute -inset-2 rounded-2xl bg-gradient-to-tr from-amber-500/40 to-emerald-400/30 blur-md"></div>
-        <img
-          src="images/profile.jpeg"
-          alt="Hussun Bano portrait"
-          class="relative w-52 h-52 md:w-64 md:h-64 rounded-2xl object-cover border-2 border-amber-400/50 shadow-2xl"
-        />
-      </div>
+  <!-- ===== Animated Hero ===== -->
+  <section class="relative min-h-screen bg-[#0E1F1B] text-stone-100 overflow-hidden flex items-center">
+    <canvas id="helix" class="absolute inset-0 w-full h-full" aria-hidden="true"></canvas>
+    <div class="absolute inset-0 bg-gradient-to-r from-[#0E1F1B] via-[#0E1F1B]/80 to-transparent pointer-events-none"></div>
 
-      <div class="text-center lg:text-left max-w-2xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-900/70 border border-emerald-700/60 text-amber-300 text-xs font-mono-tag uppercase tracking-wider mb-4">
-          BS Bioinformatics &bull; Quaid-i-Azam University
-        </div>
-        <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white leading-tight">
-          Hussun Bano
+    <div class="relative max-w-6xl mx-auto px-6 w-full pt-24 pb-16">
+      <div class="max-w-2xl">
+        <p class="mono text-amber-400 text-sm rise" style="animation-delay:.05s">&gt; hello_world.py</p>
+        <h1 class="text-5xl md:text-7xl font-bold leading-[1.05] mt-4 rise" style="animation-delay:.12s">
+          Biology,<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-500 to-emerald-400">decoded with code.</span>
         </h1>
-        <p class="py-5 text-base md:text-lg text-stone-300 leading-relaxed">
-          Bioinformatics graduate passionate about <strong class="text-white">computational biology</strong>, <strong class="text-white">pharmacoinformatics</strong>, and <strong class="text-white">AI-driven biomedical research</strong>—exploring molecular mechanisms, protein dynamics, and drug targets across human diseases.
+        <p class="text-lg md:text-2xl text-stone-300 mt-6 rise min-h-[2.2em]" style="animation-delay:.22s">
+          I explore <span id="typed" class="text-white font-semibold"></span><span class="caret"></span>
         </p>
-        <div class="flex flex-wrap justify-center lg:justify-start gap-2 mb-7">
-          <span class="px-3 py-1 rounded-md bg-white/10 border border-white/10 text-xs font-mono-tag">Computational Biology</span>
-          <span class="px-3 py-1 rounded-md bg-white/10 border border-white/10 text-xs font-mono-tag">Pharmacoinformatics</span>
-          <span class="px-3 py-1 rounded-md bg-white/10 border border-white/10 text-xs font-mono-tag">Machine Learning</span>
-          <span class="px-3 py-1 rounded-md bg-white/10 border border-white/10 text-xs font-mono-tag">Molecular Modelling</span>
-          <span class="px-3 py-1 rounded-md bg-white/10 border border-white/10 text-xs font-mono-tag">Neuroscience</span>
-        </div>
-        <div class="flex flex-wrap justify-center lg:justify-start gap-3">
-          <a href="#projects" class="btn bg-[#C86428] hover:bg-[#AE531E] text-white border-none px-6">
-            Explore Projects
-          </a>
-          <a href="https://www.linkedin.com/in/hussun-bano-b21a7a2a6" target="_blank" rel="noopener noreferrer" class="btn btn-outline border-stone-400 text-stone-100 hover:bg-white hover:text-[#132A24]">
-            LinkedIn
-          </a>
-          <a href="https://github.com/hussuncode" target="_blank" rel="noopener noreferrer" class="btn btn-outline border-stone-400 text-stone-100 hover:bg-white hover:text-[#132A24]">
-            GitHub
-          </a>
-          <a href="mailto:hussunbano2021@gmail.com" class="btn btn-ghost text-stone-200 hover:bg-white/10">
-            Email Me
-          </a>
+        <p class="text-stone-400 mt-4 max-w-xl rise" style="animation-delay:.3s">
+          I'm Hussun, a bioinformatician from Gilgit-Baltistan who turns proteins, molecules, and genomes into questions a computer can help answer.
+        </p>
+        <div class="flex flex-wrap gap-3 mt-8 rise" style="animation-delay:.38s">
+          <a href="#lab" class="btn bg-[#C86428] hover:bg-[#AE531E] text-white border-none px-6">See my research</a>
+          <a href="https://github.com/hussuncode" target="_blank" rel="noopener noreferrer" class="btn btn-outline border-stone-500 text-stone-100 hover:bg-white hover:text-[#132A24]">GitHub</a>
+          <a href="https://www.linkedin.com/in/hussun-bano-b21a7a2a6" target="_blank" rel="noopener noreferrer" class="btn btn-ghost text-stone-200 hover:bg-white/10">LinkedIn</a>
         </div>
       </div>
     </div>
+
+    <a href="#story" class="scroll-cue absolute bottom-6 left-1/2 -translate-x-1/2 text-stone-400 text-xs mono flex flex-col items-center gap-1">
+      scroll
+      <span>&darr;</span>
+    </a>
   </section>
 
-  <!-- Explore by Domain Strip (Trailhead-inspired visual category blocks) -->
-  <section id="focus" class="max-w-6xl mx-auto px-6 -mt-8 relative z-10">
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <a href="#projects" onclick="filterProjects('ml')" class="group bg-white dark:bg-[#172622] rounded-xl p-5 shadow-md border border-stone-200 dark:border-emerald-900/60 hover:-translate-y-1 transition-all">
-        <span class="text-xs font-mono-tag uppercase text-[#C86428] font-semibold">01 / AI &amp; QSAR</span>
-        <h3 class="font-bold text-lg mt-1 group-hover:text-[#C86428] transition-colors">Machine Learning</h3>
-        <p class="text-xs opacity-75 mt-1">Ligand-based SMILES pipelines &amp; receptor binding prediction.</p>
-      </a>
-      <a href="#projects" onclick="filterProjects('docking')" class="group bg-white dark:bg-[#172622] rounded-xl p-5 shadow-md border border-stone-200 dark:border-emerald-900/60 hover:-translate-y-1 transition-all">
-        <span class="text-xs font-mono-tag uppercase text-[#C86428] font-semibold">02 / Drug Discovery</span>
-        <h3 class="font-bold text-lg mt-1 group-hover:text-[#C86428] transition-colors">Molecular Docking</h3>
-        <p class="text-xs opacity-75 mt-1">In-silico screening with PyRx, AutoDock, Discovery Studio &amp; PyMOL.</p>
-      </a>
-      <a href="#research" class="group bg-white dark:bg-[#172622] rounded-xl p-5 shadow-md border border-stone-200 dark:border-emerald-900/60 hover:-translate-y-1 transition-all">
-        <span class="text-xs font-mono-tag uppercase text-[#C86428] font-semibold">03 / Dynamics</span>
-        <h3 class="font-bold text-lg mt-1 group-hover:text-[#C86428] transition-colors">MD &amp; 3D Modeling</h3>
-        <p class="text-xs opacity-75 mt-1">UCSF Chimera protein renders &amp; Python RMSD, RMSF, RoG plots.</p>
-      </a>
-      <a href="#projects" onclick="filterProjects('genomics')" class="group bg-white dark:bg-[#172622] rounded-xl p-5 shadow-md border border-stone-200 dark:border-emerald-900/60 hover:-translate-y-1 transition-all">
-        <span class="text-xs font-mono-tag uppercase text-[#C86428] font-semibold">04 / Omics</span>
-        <h3 class="font-bold text-lg mt-1 group-hover:text-[#C86428] transition-colors">Cancer Genomics</h3>
-        <p class="text-xs opacity-75 mt-1">Biomarker discovery &amp; pathway enrichment via cBioPortal &amp; GEO.</p>
-      </a>
-    </div>
-  </section>
+  <main class="max-w-6xl mx-auto px-6 py-24 space-y-32">
 
-  <main class="max-w-6xl mx-auto px-6 py-16 space-y-24">
+    <!-- ===== My Story ===== -->
+    <section id="story" class="scroll-mt-24 grid gap-12 lg:grid-cols-5 items-center">
+      <div class="lg:col-span-2 reveal">
+        <div class="relative w-64 h-72 md:w-72 md:h-80 mx-auto">
+          <div class="absolute inset-0 translate-x-4 translate-y-4 rounded-3xl border-2 border-amber-500/60"></div>
+          <img src="images/profile.jpeg" alt="Hussun Bano" class="relative w-full h-full object-cover rounded-3xl shadow-2xl" />
+        </div>
+      </div>
+      <div class="lg:col-span-3 space-y-5 reveal">
+        <p class="mono text-xs uppercase tracking-widest text-[#C86428]">01 / My story</p>
+        <h2 class="text-3xl md:text-4xl font-bold">From a valley classroom to a protein dynamics lab.</h2>
+        <p class="leading-relaxed opacity-85">
+          I grew up in Yasin, in the mountains of Gilgit-Baltistan. Before I wrote a single line of Python, I was standing in front of a classroom teaching physics, chemistry, and biology to high school students in my village. Explaining <em>why</em> things work is still what drives me.
+        </p>
+        <p class="leading-relaxed opacity-85">
+          At Quaid-i-Azam University I found bioinformatics: the place where biology meets code. I spent my final year in a protein dynamics lab, watching how proteins move and change shape, and building machine learning and docking pipelines on the side.
+        </p>
+        <p class="leading-relaxed opacity-85">
+          Now I'm learning to build full-stack tools through Forward Deployment Engineering training, because good science deserves software people actually use. <span class="font-semibold">This website is one of my first builds.</span>
+        </p>
+      </div>
+    </section>
 
-    <!-- Featured Projects (with interactive domain filter) -->
+    <!-- ===== Questions I'm chasing ===== -->
+    <section id="questions" class="scroll-mt-24">
+      <div class="reveal">
+        <p class="mono text-xs uppercase tracking-widest text-[#C86428]">02 / Curiosity</p>
+        <h2 class="text-3xl md:text-4xl font-bold mt-2">Questions I keep coming back to</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3 mt-10">
+        <div class="reveal group bg-white dark:bg-[#172622] rounded-3xl p-7 border border-stone-200 dark:border-emerald-900/60 hover:-translate-y-1 hover:shadow-xl transition-all">
+          <p class="text-5xl font-display font-bold text-amber-500/80">?</p>
+          <h3 class="text-lg font-bold mt-4">How much can a protein move before a drug stops fitting?</h3>
+          <p class="text-sm opacity-75 mt-3">Small loop shifts of a few ångströms can open or close a binding site. Molecular dynamics lets me watch it happen.</p>
+        </div>
+        <div class="reveal group bg-white dark:bg-[#172622] rounded-3xl p-7 border border-stone-200 dark:border-emerald-900/60 hover:-translate-y-1 hover:shadow-xl transition-all" style="transition-delay:.1s">
+          <p class="text-5xl font-display font-bold text-amber-500/80">?</p>
+          <h3 class="text-lg font-bold mt-4">Can a model tell if a molecule will switch a receptor on or off?</h3>
+          <p class="text-sm opacity-75 mt-3">Predicting agonists vs. antagonists from structure alone could save months of lab work in brain-disease drug discovery.</p>
+        </div>
+        <div class="reveal group bg-white dark:bg-[#172622] rounded-3xl p-7 border border-stone-200 dark:border-emerald-900/60 hover:-translate-y-1 hover:shadow-xl transition-all" style="transition-delay:.2s">
+          <p class="text-5xl font-display font-bold text-amber-500/80">?</p>
+          <h3 class="text-lg font-bold mt-4">What do a tumor's mutations tell us about the patient?</h3>
+          <p class="text-sm opacity-75 mt-3">Linking genomic alterations to clinical outcomes is how biomarkers are found, one dataset at a time.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Lab Case Study ===== -->
+    <section id="lab" class="scroll-mt-24">
+      <div class="reveal">
+        <p class="mono text-xs uppercase tracking-widest text-[#C86428]">03 / Featured case study</p>
+        <h2 class="text-3xl md:text-4xl font-bold mt-2">Watching proteins move</h2>
+        <p class="opacity-70 mt-2">Protein Dynamics Laboratory &middot; National Center for Bioinformatics, QAU &middot; 2025 – 2026</p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3 mt-10">
+        <div class="reveal bg-[#132A24] text-stone-100 rounded-3xl p-7">
+          <p class="mono text-amber-400 text-xs uppercase">The challenge</p>
+          <p class="mt-3 text-sm leading-relaxed text-stone-300">A static crystal structure is one frozen snapshot. To understand how a protein really behaves, you need to see it move over time and measure how stable it stays.</p>
+        </div>
+        <div class="reveal bg-[#132A24] text-stone-100 rounded-3xl p-7" style="transition-delay:.1s">
+          <p class="mono text-amber-400 text-xs uppercase">What I did</p>
+          <p class="mt-3 text-sm leading-relaxed text-stone-300">Adapted Python scripts to analyse MD trajectories (RMSD, RMSF, radius of gyration), built 3D models in UCSF Chimera, and reviewed the literature on regulatory regions and binding sites every week.</p>
+        </div>
+        <div class="reveal bg-[#132A24] text-stone-100 rounded-3xl p-7" style="transition-delay:.2s">
+          <p class="mono text-amber-400 text-xs uppercase">What I saw</p>
+          <p class="mt-3 text-sm leading-relaxed text-stone-300">After superimposing conformations, some loops shifted by only about 2 Å while one region moved more than 10 Å. Those differences are invisible in a single structure.</p>
+        </div>
+      </div>
+
+      <!-- Plots -->
+      <h3 class="reveal text-xl font-bold mt-14 mb-1">Trajectory analysis</h3>
+      <p class="reveal text-sm opacity-70 mb-5">Plots generated with my adapted Python scripts. Click to enlarge.</p>
+      <div class="grid gap-5 md:grid-cols-3">
+        <button class="reveal group text-left bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 overflow-hidden hover:shadow-lg transition-all" onclick="openImageModal('images/rmsd-plot.png', 'RMSD: how far the structure drifts from its starting shape over time')">
+          <figure class="h-48 bg-white p-3"><img src="images/rmsd-plot.png" alt="RMSD plot" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" /></figure>
+          <div class="p-4"><h4 class="font-bold text-sm">RMSD</h4><p class="text-xs opacity-70">Is the structure stable over time?</p></div>
+        </button>
+        <button class="reveal group text-left bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 overflow-hidden hover:shadow-lg transition-all" style="transition-delay:.1s" onclick="openImageModal('images/rmsf-plot.png', 'RMSF: which residues are the most flexible')">
+          <figure class="h-48 bg-white p-3"><img src="images/rmsf-plot.png" alt="RMSF plot" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" /></figure>
+          <div class="p-4"><h4 class="font-bold text-sm">RMSF</h4><p class="text-xs opacity-70">Which residues move the most?</p></div>
+        </button>
+        <button class="reveal group text-left bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 overflow-hidden hover:shadow-lg transition-all" style="transition-delay:.2s" onclick="openImageModal('images/rog-plot.png', 'Radius of gyration: how compact the protein stays')">
+          <figure class="h-48 bg-white p-3"><img src="images/rog-plot.png" alt="Radius of gyration plot" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" /></figure>
+          <div class="p-4"><h4 class="font-bold text-sm">Radius of Gyration</h4><p class="text-xs opacity-70">Does the protein stay compact?</p></div>
+        </button>
+      </div>
+
+      <!-- Chimera -->
+      <h3 class="reveal text-xl font-bold mt-14 mb-1">Conformational shifts in 3D</h3>
+      <p class="reveal text-sm opacity-70 mb-5">Superimposed loop regions rendered in UCSF Chimera; red dashes show displacement in ångströms.</p>
+      <div class="grid gap-4 grid-cols-2 md:grid-cols-3">
+        <button class="reveal group bg-white rounded-2xl border border-stone-200 dark:border-emerald-900/60 overflow-hidden hover:shadow-lg transition-all" onclick="openImageModal('images/chimera-protein3.png', 'A28–N29 loop: 8.40 Å and 10.01 Å displacement')">
+          <img src="images/chimera-protein3.png" alt="A28–N29 loop shift" class="w-full h-44 object-contain p-2 group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+          <p class="mono text-[11px] text-stone-600 pb-3">A28–N29 &middot; up to 10.01 Å</p>
+        </button>
+        <button class="reveal group bg-white rounded-2xl border border-stone-200 dark:border-emerald-900/60 overflow-hidden hover:shadow-lg transition-all" onclick="openImageModal('images/chimera-protein2.png', 'R250–G255: 4.07 Å to 7.15 Å displacement')">
+          <img src="images/chimera-protein2.png" alt="R250–G255 shift" class="w-full h-44 object-contain p-2 group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+          <p class="mono text-[11px] text-stone-600 pb-3">R250–G255 &middot; up to 7.15 Å</p>
+        </button>
+        <button class="reveal group bg-white rounded-2xl border border-stone-200 dark:border-emerald-900/60 overflow-hidden hover:shadow-lg transition-all" onclick="openImageModal('images/chimera-protein4.png', 'P247–Q249: 4.45 Å to 6.67 Å displacement')">
+          <img src="images/chimera-protein4.png" alt="P247–Q249 shift" class="w-full h-44 object-contain p-2 group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+          <p class="mono text-[11px] text-stone-600 pb-3">P247–Q249 &middot; up to 6.67 Å</p>
+        </button>
+        <button class="reveal group bg-white rounded-2xl border border-stone-200 dark:border-emerald-900/60 overflow-hidden hover:shadow-lg transition-all" onclick="openImageModal('images/chimera-protein5.png', 'Q320–Q324: 4.92 Å to 6.66 Å displacement')">
+          <img src="images/chimera-protein5.png" alt="Q320–Q324 shift" class="w-full h-44 object-contain p-2 group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+          <p class="mono text-[11px] text-stone-600 pb-3">Q320–Q324 &middot; up to 6.66 Å</p>
+        </button>
+        <button class="reveal group bg-white rounded-2xl border border-stone-200 dark:border-emerald-900/60 overflow-hidden hover:shadow-lg transition-all" onclick="openImageModal('images/chimera-protein6.png', 'A79–T84: 3.41 Å to 4.66 Å displacement')">
+          <img src="images/chimera-protein6.png" alt="A79–T84 shift" class="w-full h-44 object-contain p-2 group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+          <p class="mono text-[11px] text-stone-600 pb-3">A79–T84 &middot; up to 4.66 Å</p>
+        </button>
+        <button class="reveal group bg-white rounded-2xl border border-stone-200 dark:border-emerald-900/60 overflow-hidden hover:shadow-lg transition-all" onclick="openImageModal('images/chimera-protein1.png', 'C64–T67: 2.09 Å to 3.40 Å displacement')">
+          <img src="images/chimera-protein1.png" alt="C64–T67 shift" class="w-full h-44 object-contain p-2 group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+          <p class="mono text-[11px] text-stone-600 pb-3">C64–T67 &middot; up to 3.40 Å</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== Projects as mini case studies ===== -->
     <section id="projects" class="scroll-mt-24">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-        <div>
-          <span class="text-xs font-mono-tag uppercase tracking-wider text-[#C86428] font-semibold">Selected Work</span>
-          <h2 class="text-3xl md:text-4xl font-bold mt-1">Bioinformatics Projects</h2>
-        </div>
-        <div class="flex flex-wrap gap-2" id="project-filters">
-          <button data-filter="all" onclick="filterProjects('all')" class="btn btn-sm bg-[#132A24] text-white border-none">All</button>
-          <button data-filter="ml" onclick="filterProjects('ml')" class="btn btn-sm btn-outline border-stone-300">ML &amp; AI</button>
-          <button data-filter="docking" onclick="filterProjects('docking')" class="btn btn-sm btn-outline border-stone-300">Docking</button>
-          <button data-filter="genomics" onclick="filterProjects('genomics')" class="btn btn-sm btn-outline border-stone-300">Genomics</button>
-        </div>
+      <div class="reveal">
+        <p class="mono text-xs uppercase tracking-widest text-[#C86428]">04 / Projects</p>
+        <h2 class="text-3xl md:text-4xl font-bold mt-2">Each project started with a question</h2>
       </div>
 
-      <div class="grid gap-6 md:grid-cols-2">
-        <!-- Project 1 -->
-        <article data-category="ml" class="project-card group bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 shadow-sm overflow-hidden hover:shadow-xl transition-all">
-          <figure class="h-52 bg-stone-100 dark:bg-stone-900 overflow-hidden relative">
-            <img
-              src="images/project-drd2.jpg"
-              alt="3D structure of human Dopamine D2 Receptor (PDB 7JVR)"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              loading="lazy"
-            />
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#132A24]/85 text-amber-300 text-xs font-mono-tag">Oct 2025 – Jan 2026</span>
-          </figure>
-          <div class="p-6">
-            <h3 class="text-xl font-bold">DRD2 Binding &amp; Function Prediction</h3>
-            <p class="text-sm opacity-80 mt-2 leading-relaxed">Built a machine learning pipeline using ligand-based molecular descriptors computed from SMILES structures to predict Dopamine D2 Receptor (DRD2) binding and classify compounds as agonists or antagonists.</p>
-            <div class="flex flex-wrap gap-1.5 mt-4">
-              <span class="badge badge-outline badge-sm">Machine Learning</span>
-              <span class="badge badge-outline badge-sm">Python</span>
-              <span class="badge badge-outline badge-sm">SMILES</span>
-            </div>
+      <div class="space-y-8 mt-10">
+        <!-- DRD2 -->
+        <article class="reveal grid md:grid-cols-2 bg-white dark:bg-[#172622] rounded-3xl border border-stone-200 dark:border-emerald-900/60 overflow-hidden group">
+          <figure class="h-64 md:h-auto overflow-hidden"><img src="images/project-drd2.jpg" alt="Receptor and machine learning illustration" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" /></figure>
+          <div class="p-8">
+            <span class="badge bg-[#132A24] text-amber-300 border-none mono text-xs">Machine learning</span>
+            <h3 class="text-2xl font-bold mt-3">Agonist or antagonist?</h3>
+            <p class="mt-3 text-sm"><span class="font-semibold">The question:</span> <span class="opacity-80">Can we predict how a compound acts on the dopamine D2 receptor (DRD2), a key target in neurological and psychiatric disorders, from its structure alone?</span></p>
+            <p class="mt-2 text-sm"><span class="font-semibold">My approach:</span> <span class="opacity-80">Computed ligand-based molecular descriptors from SMILES and trained ML models to predict binding and classify compounds as agonists or antagonists.</span></p>
+            <p class="mono text-xs opacity-60 mt-4">Python &middot; SMILES descriptors &middot; classification</p>
           </div>
         </article>
 
-        <!-- Project 2 -->
-        <article data-category="docking" class="project-card group bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 shadow-sm overflow-hidden hover:shadow-xl transition-all">
-          <figure class="h-52 bg-stone-100 dark:bg-stone-900 overflow-hidden relative">
-            <img
-              src="images/project-xanthine.jpg"
-              alt="3D crystal structure of Xanthine Oxidase (PDB 1FIQ)"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              loading="lazy"
-            />
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#132A24]/85 text-amber-300 text-xs font-mono-tag">Nov 2025 – Feb 2026</span>
-          </figure>
-          <div class="p-6">
-            <h3 class="text-xl font-bold">Phytochemicals as Xanthine Oxidase Inhibitors</h3>
-            <p class="text-sm opacity-80 mt-2 leading-relaxed">Performed in-silico molecular docking of phytochemical compounds against Xanthine Oxidase using PyRx and BIOVIA Discovery Studio, then analyzed binding interactions in PyMOL to identify promising inhibitor candidates.</p>
-            <div class="flex flex-wrap gap-1.5 mt-4">
-              <span class="badge badge-outline badge-sm">PyRx</span>
-              <span class="badge badge-outline badge-sm">Discovery Studio</span>
-              <span class="badge badge-outline badge-sm">PyMOL</span>
-            </div>
+        <!-- Xanthine -->
+        <article class="reveal grid md:grid-cols-2 bg-white dark:bg-[#172622] rounded-3xl border border-stone-200 dark:border-emerald-900/60 overflow-hidden group">
+          <figure class="h-64 md:h-auto overflow-hidden md:order-2"><img src="images/project-xanthine.jpg" alt="Molecular docking illustration" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" /></figure>
+          <div class="p-8 md:order-1">
+            <span class="badge bg-[#132A24] text-amber-300 border-none mono text-xs">Drug discovery</span>
+            <h3 class="text-2xl font-bold mt-3">Can plants fight gout?</h3>
+            <p class="mt-3 text-sm"><span class="font-semibold">The question:</span> <span class="opacity-80">Xanthine oxidase drives uric acid build-up. Could natural phytochemicals block it?</span></p>
+            <p class="mt-2 text-sm"><span class="font-semibold">My approach:</span> <span class="opacity-80">Screened phytochemicals by molecular docking in PyRx and BIOVIA Discovery Studio, then inspected binding interactions in PyMOL to shortlist promising inhibitors.</span></p>
+            <p class="mono text-xs opacity-60 mt-4">PyRx &middot; Discovery Studio &middot; PyMOL</p>
           </div>
         </article>
 
-        <!-- Project 3 -->
-        <article data-category="genomics" class="project-card group bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 shadow-sm overflow-hidden hover:shadow-xl transition-all">
-          <figure class="h-52 bg-stone-100 dark:bg-stone-900 overflow-hidden relative">
-            <img
-              src="images/project-genomics.jpg"
-              alt="Genomic expression heatmap visualization"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              loading="lazy"
-            />
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#132A24]/85 text-amber-300 text-xs font-mono-tag">Mar 2025 – May 2025</span>
-          </figure>
-          <div class="p-6">
-            <h3 class="text-xl font-bold">Cancer Genomics Exploration with cBioPortal</h3>
-            <p class="text-sm opacity-80 mt-2 leading-relaxed">Explored mutation, copy-number alteration, and gene expression profiles across cancer types in cBioPortal, connecting genomic alterations with clinical outcomes to identify potential biomarkers.</p>
-            <div class="flex flex-wrap gap-1.5 mt-4">
-              <span class="badge badge-outline badge-sm">cBioPortal</span>
-              <span class="badge badge-outline badge-sm">Cancer Genomics</span>
-              <span class="badge badge-outline badge-sm">Biomarkers</span>
+        <!-- Genomics + Pathway side by side -->
+        <div class="grid gap-8 md:grid-cols-2">
+          <article class="reveal bg-white dark:bg-[#172622] rounded-3xl border border-stone-200 dark:border-emerald-900/60 overflow-hidden group">
+            <figure class="h-52 overflow-hidden"><img src="images/project-genomics.jpg" alt="Cancer genomics illustration" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" /></figure>
+            <div class="p-7">
+              <span class="badge bg-[#132A24] text-amber-300 border-none mono text-xs">Cancer genomics</span>
+              <h3 class="text-xl font-bold mt-3">Reading tumors through their mutations</h3>
+              <p class="text-sm opacity-80 mt-2">Compared mutations, copy-number changes, and expression across cancer types in cBioPortal, and linked them to clinical outcomes to look for candidate biomarkers.</p>
+              <p class="mono text-xs opacity-60 mt-4">cBioPortal &middot; biomarkers</p>
             </div>
-          </div>
-        </article>
-
-        <!-- Project 4 -->
-        <article data-category="genomics" class="project-card group bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 shadow-sm overflow-hidden hover:shadow-xl transition-all">
-          <figure class="h-52 bg-stone-100 dark:bg-stone-900 overflow-hidden relative">
-            <img
-              src="images/project-pathway.jpg"
-              alt="Cellular signal transduction pathway diagram"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              loading="lazy"
-            />
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#132A24]/85 text-amber-300 text-xs font-mono-tag">Academic Project</span>
-          </figure>
-          <div class="p-6">
-            <h3 class="text-xl font-bold">Lung Adenocarcinoma Pathway Analysis</h3>
-            <p class="text-sm opacity-80 mt-2 leading-relaxed">Analyzed NCBI GEO gene-expression datasets to identify differentially expressed genes in lung adenocarcinoma and mapped them to enriched biological pathways using DAVID.</p>
-            <div class="flex flex-wrap gap-1.5 mt-4">
-              <span class="badge badge-outline badge-sm">NCBI GEO</span>
-              <span class="badge badge-outline badge-sm">DAVID</span>
-              <span class="badge badge-outline badge-sm">Pathway Analysis</span>
+          </article>
+          <article class="reveal bg-white dark:bg-[#172622] rounded-3xl border border-stone-200 dark:border-emerald-900/60 overflow-hidden group" style="transition-delay:.1s">
+            <figure class="h-52 overflow-hidden"><img src="images/project-pathway.jpg" alt="Signaling pathway illustration" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" /></figure>
+            <div class="p-7">
+              <span class="badge bg-[#132A24] text-amber-300 border-none mono text-xs">Transcriptomics</span>
+              <h3 class="text-xl font-bold mt-3">Which pathways go wrong in lung cancer?</h3>
+              <p class="text-sm opacity-80 mt-2">Found differentially expressed genes in lung adenocarcinoma from NCBI GEO data and mapped them to enriched biological pathways with DAVID.</p>
+              <p class="mono text-xs opacity-60 mt-4">NCBI GEO &middot; DAVID</p>
             </div>
-          </div>
-        </article>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- Editorial About / Research Story Banner -->
-    <section id="about" class="scroll-mt-24 bg-[#132A24] text-stone-100 rounded-3xl p-8 md:p-12 editorial-grid-bg shadow-xl">
-      <div class="grid gap-10 lg:grid-cols-5 items-center">
-        <div class="lg:col-span-3 space-y-4">
-          <span class="text-xs font-mono-tag uppercase tracking-wider text-amber-400">About &amp; Research Focus</span>
-          <h2 class="text-3xl md:text-4xl font-bold text-white">Bridging Computational Biology &amp; Biomedical Discovery</h2>
-          <p class="text-stone-300 leading-relaxed">
-            I am a Bioinformatics graduate from Quaid-i-Azam University, Islamabad, interested in computational biology, neuroscience, and AI-driven biomedical research. My academic background and lab experience span genomic data analysis, molecular biology, pharmacoinformatics, and structural modeling.
-          </p>
-          <p class="text-stone-300 leading-relaxed">
-            I am particularly interested in studying how specific proteins and drug targets behave in neurological disorders and other human diseases—combining molecular dynamics trajectory analysis and machine learning with modern full-stack software development.
-          </p>
-        </div>
-
-        <div class="lg:col-span-2 grid grid-cols-2 gap-4">
-          <div class="bg-white/10 backdrop-blur rounded-2xl p-5 border border-white/10">
-            <p class="text-3xl font-bold text-amber-400 font-display">4.0</p>
-            <p class="text-xs text-stone-300 mt-1">BS Bioinformatics GPA (135 Credits)</p>
+    <!-- ===== Toolkit as a workflow ===== -->
+    <section id="toolkit" class="scroll-mt-24">
+      <div class="reveal">
+        <p class="mono text-xs uppercase tracking-widest text-[#C86428]">05 / Toolkit</p>
+        <h2 class="text-3xl md:text-4xl font-bold mt-2">From sequence to software</h2>
+        <p class="opacity-70 mt-2">The tools I use at each step of a project.</p>
+      </div>
+      <div class="relative mt-12">
+        <div class="hidden lg:block absolute top-6 left-0 right-0 h-px bg-gradient-to-r from-amber-500/0 via-amber-500/60 to-emerald-500/0"></div>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+          <div class="reveal relative">
+            <div class="w-12 h-12 rounded-full bg-[#132A24] text-amber-400 mono flex items-center justify-center font-bold relative z-10">01</div>
+            <h3 class="font-bold mt-4">Sequence</h3>
+            <p class="text-sm opacity-75 mt-1">BLAST, Clustal Omega, BEDTOOLS, NCBI, UniProt, Ensembl</p>
           </div>
-          <div class="bg-white/10 backdrop-blur rounded-2xl p-5 border border-white/10">
-            <p class="text-3xl font-bold text-amber-400 font-display">10+</p>
-            <p class="text-xs text-stone-300 mt-1">Biological Databases &amp; Omics Portals</p>
+          <div class="reveal relative" style="transition-delay:.1s">
+            <div class="w-12 h-12 rounded-full bg-[#132A24] text-amber-400 mono flex items-center justify-center font-bold relative z-10">02</div>
+            <h3 class="font-bold mt-4">Structure</h3>
+            <p class="text-sm opacity-75 mt-1">AlphaFold, MODELLER, PDB, UCSF Chimera, ChimeraX, PyMOL</p>
           </div>
-          <div class="bg-white/10 backdrop-blur rounded-2xl p-5 border border-white/10">
-            <p class="text-3xl font-bold text-amber-400 font-display">MD</p>
-            <p class="text-xs text-stone-300 mt-1">Python RMSD, RMSF &amp; RoG Trajectory Analysis</p>
+          <div class="reveal relative" style="transition-delay:.2s">
+            <div class="w-12 h-12 rounded-full bg-[#132A24] text-amber-400 mono flex items-center justify-center font-bold relative z-10">03</div>
+            <h3 class="font-bold mt-4">Dynamics</h3>
+            <p class="text-sm opacity-75 mt-1">GROMACS and Python trajectory analysis (RMSD, RMSF, RoG)</p>
           </div>
-          <div class="bg-white/10 backdrop-blur rounded-2xl p-5 border border-white/10">
-            <p class="text-3xl font-bold text-amber-400 font-display">3D</p>
-            <p class="text-xs text-stone-300 mt-1">UCSF Chimera, PyMOL &amp; AlphaFold</p>
+          <div class="reveal relative" style="transition-delay:.3s">
+            <div class="w-12 h-12 rounded-full bg-[#132A24] text-amber-400 mono flex items-center justify-center font-bold relative z-10">04</div>
+            <h3 class="font-bold mt-4">Drugs &amp; data</h3>
+            <p class="text-sm opacity-75 mt-1">PyRx, AutoDock, Discovery Studio, PubChem, DrugBank, cBioPortal</p>
+          </div>
+          <div class="reveal relative" style="transition-delay:.4s">
+            <div class="w-12 h-12 rounded-full bg-[#C86428] text-white mono flex items-center justify-center font-bold relative z-10">05</div>
+            <h3 class="font-bold mt-4">Code &amp; build</h3>
+            <p class="text-sm opacity-75 mt-1">Python, R, machine learning, HTML, Tailwind CSS, Git</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Research Experience & Visuals -->
-    <section id="research" class="scroll-mt-24">
-      <span class="text-xs font-mono-tag uppercase tracking-wider text-[#C86428] font-semibold">Laboratory Work</span>
-      <h2 class="text-3xl md:text-4xl font-bold mt-1 mb-6">Research Experience</h2>
-
-      <div class="bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 shadow-sm p-6 md:p-8">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <h3 class="text-xl font-bold">Research Student &mdash; Protein Dynamics Laboratory</h3>
-          <span class="badge bg-[#132A24] text-amber-300 border-none font-mono-tag">Oct 2025 – Jun 2026</span>
+    <!-- ===== Now ===== -->
+    <section id="now" class="scroll-mt-24 bg-[#132A24] text-stone-100 rounded-[2rem] p-8 md:p-12 reveal">
+      <p class="mono text-xs uppercase tracking-widest text-amber-400">06 / Now</p>
+      <h2 class="text-3xl md:text-4xl font-bold mt-2 text-white">What I'm learning right now</h2>
+      <div class="grid gap-6 md:grid-cols-3 mt-8">
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-6">
+          <p class="text-2xl">&#128187;</p>
+          <h3 class="font-bold mt-3 text-white">Forward Deployment Engineering</h3>
+          <p class="text-sm text-stone-300 mt-2">Building real frontend and backend tools that people actually use. This site is part of it.</p>
         </div>
-        <p class="text-sm opacity-70 mt-1">National Center for Bioinformatics, Quaid-i-Azam University, Islamabad</p>
-        <ul class="list-disc pl-5 space-y-2 pt-4 text-sm md:text-base opacity-90">
-          <li>Reviewed scientific literature and public genomic databases to identify gene regulatory regions and protein binding sites, delivering weekly lab review reports.</li>
-          <li>Built 3D protein models and used <strong>UCSF Chimera</strong> to generate clear structural visualizations for lab reports and presentations.</li>
-          <li>Modified <strong>Python</strong> scripts for post-trajectory molecular dynamics analysis to generate <strong>RMSD, RoG, and RMSF</strong> plots.</li>
-        </ul>
-      </div>
-
-      <!-- Research Visuals & MD Trajectory Gallery -->
-      <div class="mt-10 space-y-10">
-        <div>
-          <h3 class="text-xl font-bold mb-1">Post-Trajectory MD Analysis (Python Plots)</h3>
-          <p class="text-sm opacity-70 mb-4">Generated using custom Python post-trajectory scripts. Click any plot to enlarge.</p>
-          <div class="grid gap-5 md:grid-cols-3">
-            <div class="group bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 shadow-sm overflow-hidden cursor-pointer hover:shadow-lg transition-all" onclick="openImageModal('images/rmsd-plot.png', 'RMSD Plot — Root-Mean-Square Deviation (Python Post-Trajectory Analysis)')">
-              <figure class="h-48 bg-white p-3">
-                <img src="images/rmsd-plot.png" alt="RMSD Plot generated with Python" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" />
-              </figure>
-              <div class="p-4 border-t border-stone-100 dark:border-emerald-900/40">
-                <h4 class="font-bold text-sm">RMSD Plot</h4>
-                <p class="text-xs opacity-70 mt-0.5">Backbone structural stability over MD simulation time</p>
-              </div>
-            </div>
-
-            <div class="group bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 shadow-sm overflow-hidden cursor-pointer hover:shadow-lg transition-all" onclick="openImageModal('images/rmsf-plot.png', 'RMSF Plot — Root-Mean-Square Fluctuation (Python Post-Trajectory Analysis)')">
-              <figure class="h-48 bg-white p-3">
-                <img src="images/rmsf-plot.png" alt="RMSF Plot generated with Python" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" />
-              </figure>
-              <div class="p-4 border-t border-stone-100 dark:border-emerald-900/40">
-                <h4 class="font-bold text-sm">RMSF Plot</h4>
-                <p class="text-xs opacity-70 mt-0.5">Per-residue flexibility across the protein structure</p>
-              </div>
-            </div>
-
-            <div class="group bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 shadow-sm overflow-hidden cursor-pointer hover:shadow-lg transition-all" onclick="openImageModal('images/rog-plot.png', 'RoG Plot — Radius of Gyration (Python Post-Trajectory Analysis)')">
-              <figure class="h-48 bg-white p-3">
-                <img src="images/rog-plot.png" alt="Radius of Gyration Plot generated with Python" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" />
-              </figure>
-              <div class="p-4 border-t border-stone-100 dark:border-emerald-900/40">
-                <h4 class="font-bold text-sm">Radius of Gyration (RoG)</h4>
-                <p class="text-xs opacity-70 mt-0.5">Protein compactness and folding stability</p>
-              </div>
-            </div>
-          </div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-6">
+          <p class="text-2xl">&#129504;</p>
+          <h3 class="font-bold mt-3 text-white">How neurons fire</h3>
+          <p class="text-sm text-stone-300 mt-2">Harvard's Fundamentals of Neuroscience: resting potentials, action potentials, and the Nernst equation.</p>
         </div>
-
-        <div>
-          <h3 class="text-xl font-bold mb-1">3D Protein Conformational Shifts (UCSF Chimera)</h3>
-          <p class="text-sm opacity-70 mb-4">Superimposed loop &amp; backbone displacement measurements (&Aring;) rendered in UCSF Chimera. Click any image to enlarge.</p>
-          <div class="grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
-            <div class="group bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 shadow-sm overflow-hidden cursor-pointer hover:shadow-lg transition-all" onclick="openImageModal('images/chimera-protein1.png', 'Loop Superposition (C64–T67): C64 3.15 Å, P65 3.40 Å, T67 2.09 Å')">
-              <figure class="h-44 bg-white p-2">
-                <img src="images/chimera-protein1.png" alt="UCSF Chimera loop superposition C64 to T67 showing 2.09 to 3.40 Angstrom shifts" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" />
-              </figure>
-              <div class="p-3 text-center border-t border-stone-100 dark:border-emerald-900/40">
-                <p class="text-xs font-bold">Loop Shift: C64&ndash;T67</p>
-                <p class="text-[11px] opacity-70 mt-0.5 font-mono-tag">2.09 &Aring; &ndash; 3.40 &Aring; deviation</p>
-              </div>
-            </div>
-
-            <div class="group bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 shadow-sm overflow-hidden cursor-pointer hover:shadow-lg transition-all" onclick="openImageModal('images/chimera-protein2.png', 'Conformational Shift (R250–G255): R250 7.15 Å, E251 5.75 Å, T252 4.07 Å, E254 4.19 Å, G255 7.05 Å')">
-              <figure class="h-44 bg-white p-2">
-                <img src="images/chimera-protein2.png" alt="UCSF Chimera conformational shift R250 to G255 showing up to 7.15 Angstrom displacement" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" />
-              </figure>
-              <div class="p-3 text-center border-t border-stone-100 dark:border-emerald-900/40">
-                <p class="text-xs font-bold">Backbone Shift: R250&ndash;G255</p>
-                <p class="text-[11px] opacity-70 mt-0.5 font-mono-tag">4.07 &Aring; &ndash; 7.15 &Aring; deviation</p>
-              </div>
-            </div>
-
-            <div class="group bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 shadow-sm overflow-hidden cursor-pointer hover:shadow-lg transition-all" onclick="openImageModal('images/chimera-protein3.png', 'Large Loop Displacement (A28–N29): A28 10.01 Å, N29 8.40 Å')">
-              <figure class="h-44 bg-white p-2">
-                <img src="images/chimera-protein3.png" alt="UCSF Chimera large loop displacement A28 to N29 showing 8.40 and 10.01 Angstrom shifts" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" />
-              </figure>
-              <div class="p-3 text-center border-t border-stone-100 dark:border-emerald-900/40">
-                <p class="text-xs font-bold">Major Loop Shift: A28&ndash;N29</p>
-                <p class="text-[11px] opacity-70 mt-0.5 font-mono-tag">8.40 &Aring; &ndash; 10.01 &Aring; deviation</p>
-              </div>
-            </div>
-
-            <div class="group bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 shadow-sm overflow-hidden cursor-pointer hover:shadow-lg transition-all" onclick="openImageModal('images/chimera-protein4.png', 'Backbone Alignment (P247–Q249): P247 6.67 Å, C248 5.29 Å, Q249 4.45 Å')">
-              <figure class="h-44 bg-white p-2">
-                <img src="images/chimera-protein4.png" alt="UCSF Chimera backbone alignment P247 to Q249 showing 4.45 to 6.67 Angstrom shifts" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" />
-              </figure>
-              <div class="p-3 text-center border-t border-stone-100 dark:border-emerald-900/40">
-                <p class="text-xs font-bold">Segment Shift: P247&ndash;Q249</p>
-                <p class="text-[11px] opacity-70 mt-0.5 font-mono-tag">4.45 &Aring; &ndash; 6.67 &Aring; deviation</p>
-              </div>
-            </div>
-
-            <div class="group bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 shadow-sm overflow-hidden cursor-pointer hover:shadow-lg transition-all" onclick="openImageModal('images/chimera-protein5.png', 'Flexible Loop Region (Q320–Q324): Q320 4.92 Å, E322 6.22 Å, G323 6.66 Å, Q324 6.15 Å')">
-              <figure class="h-44 bg-white p-2">
-                <img src="images/chimera-protein5.png" alt="UCSF Chimera flexible loop region Q320 to Q324 showing 4.92 to 6.66 Angstrom shifts" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" />
-              </figure>
-              <div class="p-3 text-center border-t border-stone-100 dark:border-emerald-900/40">
-                <p class="text-xs font-bold">Flexible Loop: Q320&ndash;Q324</p>
-                <p class="text-[11px] opacity-70 mt-0.5 font-mono-tag">4.92 &Aring; &ndash; 6.66 &Aring; deviation</p>
-              </div>
-            </div>
-
-            <div class="group bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 shadow-sm overflow-hidden cursor-pointer hover:shadow-lg transition-all" onclick="openImageModal('images/chimera-protein6.png', 'Loop Superposition (A79–T84): A79 4.66 Å, V80 3.41 Å, Y82 4.05 Å, Q83 3.88 Å, T84 4.03 Å')">
-              <figure class="h-44 bg-white p-2">
-                <img src="images/chimera-protein6.png" alt="UCSF Chimera loop superposition A79 to T84 showing 3.41 to 4.66 Angstrom shifts" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" />
-              </figure>
-              <div class="p-3 text-center border-t border-stone-100 dark:border-emerald-900/40">
-                <p class="text-xs font-bold">Loop Shift: A79&ndash;T84</p>
-                <p class="text-[11px] opacity-70 mt-0.5 font-mono-tag">3.41 &Aring; &ndash; 4.66 &Aring; deviation</p>
-              </div>
-            </div>
-          </div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-6">
+          <p class="text-2xl">&#129516;</p>
+          <h3 class="font-bold mt-3 text-white">Stem cells for Parkinson's</h3>
+          <p class="text-sm text-stone-300 mt-2">How stem cell-derived dopamine therapies work, and how to tell real evidence from hype.</p>
         </div>
       </div>
     </section>
 
-    <!-- Education & Additional Trainings -->
-    <section id="education" class="scroll-mt-24">
-      <span class="text-xs font-mono-tag uppercase tracking-wider text-[#C86428] font-semibold">Academic Background</span>
-      <h2 class="text-3xl md:text-4xl font-bold mt-1 mb-6">Education &amp; Trainings</h2>
-
-      <div class="space-y-4 mb-8">
-        <div class="bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 shadow-sm p-6">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-            <h3 class="text-xl font-bold">Bachelor of Science in Bioinformatics</h3>
-            <span class="badge bg-[#132A24] text-amber-300 border-none font-mono-tag">GPA: 4.0 / 4.0</span>
-          </div>
-          <p class="text-sm opacity-70 mt-1">National Center for Bioinformatics, Quaid-i-Azam University, Islamabad &bull; Sep 2022 – Aug 2026 (135 Credit Hours)</p>
-          <div class="flex flex-wrap gap-1.5 pt-3">
-            <span class="badge badge-sm badge-ghost">Functional Genomics</span>
-            <span class="badge badge-sm badge-ghost">Pharmacoinformatics</span>
-            <span class="badge badge-sm badge-ghost">Molecular Modelling</span>
-            <span class="badge badge-sm badge-ghost">Proteomics</span>
-            <span class="badge badge-sm badge-ghost">Machine Learning</span>
-            <span class="badge badge-sm badge-ghost">Artificial Intelligence</span>
-            <span class="badge badge-sm badge-ghost">Biochemistry</span>
-            <span class="badge badge-sm badge-ghost">Python &amp; R</span>
-          </div>
-        </div>
-
-        <div class="bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 shadow-sm p-6">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-            <h3 class="text-lg font-bold">Higher Secondary School Certificate (Pre-Medical)</h3>
-            <span class="badge badge-outline font-mono-tag">Grade: A-1 (96%)</span>
-          </div>
-          <p class="text-sm opacity-70 mt-1">Aga Khan Higher Secondary School, Gahkuch &bull; Mar 2019 – Jun 2021</p>
-          <p class="text-sm opacity-85 pt-2">Core Pre-Medical sciences (Biology, Chemistry, and Physics) with distinctions.</p>
-        </div>
+    <!-- ===== Beyond the lab ===== -->
+    <section id="beyond" class="scroll-mt-24 grid gap-12 lg:grid-cols-2 items-start">
+      <div class="reveal">
+        <p class="mono text-xs uppercase tracking-widest text-[#C86428]">07 / Beyond the lab</p>
+        <h2 class="text-3xl md:text-4xl font-bold mt-2">Science is better when it's shared</h2>
+        <p class="leading-relaxed opacity-85 mt-5">
+          Alongside my degree I helped run a volunteer school for children living near the university, held career guidance sessions for young people back home in Yasin, and keep mentoring students in STEM whenever I return to my village.
+        </p>
+        <p class="leading-relaxed opacity-85 mt-4">
+          On campus I served as Joint Secretary of the Bioinformatics Students' Association (BINSA).
+        </p>
       </div>
-
-      <h3 class="text-xl font-bold mb-4">Ongoing Courses &amp; Specialized Trainings</h3>
-      <div class="grid gap-4 md:grid-cols-3">
-        <div class="bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 p-5 shadow-sm">
-          <span class="text-xs font-mono-tag uppercase text-[#C86428] font-semibold">Oct 2026 – Present</span>
-          <h4 class="font-bold text-base mt-1">Forward Deployment Engineering Training</h4>
-          <p class="text-sm opacity-80 mt-2">3-month intensive training focused on building full-stack frontend and backend web applications to solve real-world problems.</p>
+      <div class="grid grid-cols-2 gap-4 reveal">
+        <div class="bg-white dark:bg-[#172622] border border-stone-200 dark:border-emerald-900/60 rounded-2xl p-6">
+          <p class="text-4xl font-display font-bold text-[#C86428]">4.0</p>
+          <p class="text-sm opacity-75 mt-1">GPA in BS Bioinformatics</p>
         </div>
-        <div class="bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 p-5 shadow-sm">
-          <span class="text-xs font-mono-tag uppercase text-[#C86428] font-semibold">Nov 2026 – Present</span>
-          <h4 class="font-bold text-base mt-1">Fundamentals of Neuroscience, Part 1</h4>
-          <p class="text-sm opacity-80 mt-2">Harvard University online course covering resting potential, passive membrane properties, action potentials, and Nernst calculations.</p>
+        <div class="bg-white dark:bg-[#172622] border border-stone-200 dark:border-emerald-900/60 rounded-2xl p-6">
+          <p class="text-4xl font-display font-bold text-[#C86428]">HEC</p>
+          <p class="text-sm opacity-75 mt-1">Fully funded national merit scholar</p>
         </div>
-        <div class="bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 p-5 shadow-sm">
-          <span class="text-xs font-mono-tag uppercase text-[#C86428] font-semibold">Nov 2026 – Present</span>
-          <h4 class="font-bold text-base mt-1">Stem Cell Medicine: Parkinson's Disease</h4>
-          <p class="text-sm opacity-80 mt-2">Studying Parkinson's biology, stem cell-derived dopamine therapies, and evaluating clinical trial evidence.</p>
+        <div class="bg-white dark:bg-[#172622] border border-stone-200 dark:border-emerald-900/60 rounded-2xl p-6">
+          <p class="text-4xl font-display font-bold text-[#C86428]">Top 5</p>
+          <p class="text-sm opacity-75 mt-1">in the province (Jenabai Award)</p>
+        </div>
+        <div class="bg-white dark:bg-[#172622] border border-stone-200 dark:border-emerald-900/60 rounded-2xl p-6">
+          <p class="text-4xl font-display font-bold text-[#C86428]">2021+</p>
+          <p class="text-sm opacity-75 mt-1">Teaching &amp; mentoring STEM</p>
         </div>
       </div>
     </section>
 
-    <!-- Skills & Databases -->
-    <section id="skills" class="scroll-mt-24">
-      <span class="text-xs font-mono-tag uppercase tracking-wider text-[#C86428] font-semibold">Technical Stack</span>
-      <h2 class="text-3xl md:text-4xl font-bold mt-1 mb-6">Skills &amp; Biological Databases</h2>
-      <div class="grid gap-6 md:grid-cols-3">
-        <div class="bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 shadow-sm p-6">
-          <h3 class="font-bold text-base mb-3 text-[#C86428]">Programming &amp; Web</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="badge bg-[#132A24] text-stone-100 border-none">Python</span>
-            <span class="badge bg-[#132A24] text-stone-100 border-none">R</span>
-            <span class="badge bg-[#132A24] text-stone-100 border-none">OOP</span>
-            <span class="badge bg-[#132A24] text-stone-100 border-none">HTML</span>
-          </div>
-        </div>
-
-        <div class="bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 shadow-sm p-6">
-          <h3 class="font-bold text-base mb-3 text-[#C86428]">Bioinformatics &amp; Structural Tools</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="badge badge-outline">BLAST</span>
-            <span class="badge badge-outline">BEDTOOLS</span>
-            <span class="badge badge-outline">Clustal Omega</span>
-            <span class="badge badge-outline">AlphaFold</span>
-            <span class="badge badge-outline">UCSF Chimera</span>
-            <span class="badge badge-outline">ChimeraX</span>
-            <span class="badge badge-outline">PyMOL</span>
-            <span class="badge badge-outline">PyRx</span>
-            <span class="badge badge-outline">Discovery Studio</span>
-            <span class="badge badge-outline">AutoDock</span>
-            <span class="badge badge-outline">MODELLER</span>
-            <span class="badge badge-outline">GROMACS</span>
-            <span class="badge badge-outline">cBioPortal</span>
-          </div>
-        </div>
-
-        <div class="bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 shadow-sm p-6">
-          <h3 class="font-bold text-base mb-3 text-[#C86428]">Biological Databases</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="badge badge-outline">UniProt</span>
-            <span class="badge badge-outline">PDB</span>
-            <span class="badge badge-outline">NCBI</span>
-            <span class="badge badge-outline">GenBank</span>
-            <span class="badge badge-outline">RefSeq</span>
-            <span class="badge badge-outline">Ensembl</span>
-            <span class="badge badge-outline">Pfam</span>
-            <span class="badge badge-outline">PubChem</span>
-            <span class="badge badge-outline">DrugBank</span>
-            <span class="badge badge-outline">PubMed</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Honours, Certifications & Seminars -->
-    <section id="awards" class="scroll-mt-24">
-      <span class="text-xs font-mono-tag uppercase tracking-wider text-[#C86428] font-semibold">Recognition</span>
-      <h2 class="text-3xl md:text-4xl font-bold mt-1 mb-6">Honours, Certifications &amp; Seminars</h2>
-      <div class="grid gap-6 md:grid-cols-2">
-        <div class="bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 shadow-sm p-6">
-          <h3 class="text-lg font-bold mb-3">Honours &amp; Awards</h3>
-          <ul class="list-disc pl-5 space-y-2 text-sm md:text-base opacity-90">
-            <li><strong>HEC Undergraduate Merit-Based Scholarship</strong> (2022 – 2026): Fully funded national merit scholarship covering tuition, living, and monthly stipend.</li>
-            <li><strong>Prime Minister's Youth Laptop Scheme</strong> (2023): Awarded by HEC, Government of Pakistan.</li>
-            <li><strong>Jenabai Award</strong> (2020 – 2021): Merit scholarship among the top five students in the province during higher secondary education.</li>
-            <li><strong>Student Citizenship Award &mdash; Pehchan</strong> (2019): Recognized for promoting cultural diversity and community engagement.</li>
-          </ul>
-        </div>
-
-        <div class="bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 shadow-sm p-6">
-          <h3 class="text-lg font-bold mb-3">Certifications &amp; Leadership</h3>
-          <ul class="list-disc pl-5 space-y-2 text-sm md:text-base opacity-90">
-            <li><strong>Joint Secretary, BINSA</strong> (Bioinformatics Students' Association, NCB QAU, Nov 2025).</li>
-            <li><strong>Chief Coordinator</strong>, DRSM Library, Quaid-i-Azam University (Oct 2025).</li>
-            <li><strong>Python Data Structures</strong> &mdash; University of Michigan / Coursera (Apr 2025).</li>
-            <li><strong>How to Write Research Paper</strong> &mdash; Coursera (Apr 2025).</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 shadow-sm p-6 mt-6">
-        <h3 class="text-lg font-bold mb-4">Conferences, Workshops &amp; Webinars</h3>
-        <div class="grid gap-4 sm:grid-cols-2 text-sm">
-          <div class="p-3 rounded-xl bg-stone-50 dark:bg-[#13201D]">
-            <p class="font-semibold">AI in Health Sciences Workshop</p>
-            <p class="opacity-70 mt-0.5">FAST National University, Islamabad &bull; Oct 2025</p>
-          </div>
-          <div class="p-3 rounded-xl bg-stone-50 dark:bg-[#13201D]">
-            <p class="font-semibold">Breast &amp; Cervical Cancer Awareness Seminar</p>
-            <p class="opacity-70 mt-0.5">Quaid-i-Azam University, Islamabad &bull; Nov 2025</p>
-          </div>
-          <div class="p-3 rounded-xl bg-stone-50 dark:bg-[#13201D]">
-            <p class="font-semibold">AI-Based Structural Modelling of Host-Pathogen Protein Interactions</p>
-            <p class="opacity-70 mt-0.5">EMBL-EBI Online Webinar &bull; Oct 2026</p>
-          </div>
-          <div class="p-3 rounded-xl bg-stone-50 dark:bg-[#13201D]">
-            <p class="font-semibold">The Environmental Impacts of Scientific Computing</p>
-            <p class="opacity-70 mt-0.5">EMBL-EBI Online Webinar &bull; Oct 2026</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Volunteering & Community Leadership -->
-    <section id="volunteering" class="scroll-mt-24">
-      <span class="text-xs font-mono-tag uppercase tracking-wider text-[#C86428] font-semibold">Community Impact</span>
-      <h2 class="text-3xl md:text-4xl font-bold mt-1 mb-6">Volunteering &amp; Community Leadership</h2>
-      <div class="grid gap-4 md:grid-cols-2">
-        <div class="bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 shadow-sm p-6">
-          <span class="text-xs font-mono-tag uppercase text-[#C86428]">Oct 2024 – Jun 2026 &bull; Islamabad</span>
-          <h3 class="font-bold text-base mt-1">Community Outreach Lead &mdash; Quaidian Community Service School</h3>
-          <p class="text-sm opacity-80 mt-2">Led a volunteer-run school near QAU, providing education, hygiene awareness, and academic mentoring to help underprivileged children transition into formal schooling.</p>
-        </div>
-
-        <div class="bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 shadow-sm p-6">
-          <span class="text-xs font-mono-tag uppercase text-[#C86428]">Jul 2025 – Sep 2025 &bull; Gilgit-Baltistan</span>
-          <h3 class="font-bold text-base mt-1">Volunteer Coordinator &mdash; Aga Khan Local Education Board</h3>
-          <p class="text-sm opacity-80 mt-2">Promoted educational programs and conducted Career Facilitation Sessions for youth in Yasin; earned a Letter of Appreciation from the Chairman.</p>
-        </div>
-
-        <div class="bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 shadow-sm p-6">
-          <span class="text-xs font-mono-tag uppercase text-[#C86428]">Jan 2021 – Present &bull; Yasin, Ghizer</span>
-          <h3 class="font-bold text-base mt-1">Volunteer Mentor &amp; STEM Teacher</h3>
-          <p class="text-sm opacity-80 mt-2">Teaching STEM subjects and mentoring local students on ethics, soft skills, and career planning during village visits.</p>
-        </div>
-
-        <div class="bg-white dark:bg-[#172622] rounded-2xl border border-stone-200 dark:border-emerald-900/60 shadow-sm p-6">
-          <span class="text-xs font-mono-tag uppercase text-[#C86428]">Feb 2021 – May 2021 &bull; Yasin, Gilgit-Baltistan</span>
-          <h3 class="font-bold text-base mt-1">Science Teacher (Volunteer) &mdash; Government High School Yasin</h3>
-          <p class="text-sm opacity-80 mt-2">Taught Physics, Chemistry, and Biology to high school students, designed lesson plans and quizzes, and encouraged students toward careers in science.</p>
-        </div>
+    <!-- ===== Contact ===== -->
+    <section id="contact" class="scroll-mt-24 text-center reveal">
+      <p class="mono text-xs uppercase tracking-widest text-[#C86428]">08 / Contact</p>
+      <h2 class="text-4xl md:text-6xl font-bold mt-3">Let's talk science.</h2>
+      <p class="opacity-75 mt-4 max-w-xl mx-auto">Open to research positions, graduate programs, and collaborations in computational biology and drug discovery. My full CV is available on request.</p>
+      <div class="flex flex-wrap justify-center gap-3 mt-8">
+        <a href="mailto:hussunbano2021@gmail.com" class="btn btn-lg bg-[#C86428] hover:bg-[#AE531E] text-white border-none">hussunbano2021@gmail.com</a>
+        <a href="https://www.linkedin.com/in/hussun-bano-b21a7a2a6" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-outline">LinkedIn</a>
+        <a href="https://github.com/hussuncode" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-outline">GitHub</a>
       </div>
     </section>
 
   </main>
 
-  <!-- Structured Dark Footer -->
-  <footer class="bg-[#132A24] text-stone-200 border-t border-emerald-900/60">
-    <div class="max-w-6xl mx-auto px-6 py-12 grid gap-8 md:grid-cols-3">
-      <div>
-        <h3 class="font-display font-bold text-xl text-white">Hussun Bano<span class="text-amber-400">.</span></h3>
-        <p class="text-sm text-stone-300 mt-2 leading-relaxed">
-          Bioinformatics &amp; Computational Biology graduate exploring molecular mechanisms, protein dynamics, and AI-driven drug discovery across human diseases.
-        </p>
-        <p class="text-xs text-stone-400 mt-3 font-mono-tag">Burushaski (Native) &bull; English &bull; Urdu</p>
-      </div>
-
-      <div>
-        <h4 class="font-semibold text-sm uppercase tracking-wider text-amber-400 font-mono-tag mb-3">Quick Links</h4>
-        <ul class="space-y-1.5 text-sm text-stone-300">
-          <li><a href="#projects" class="hover:text-white transition-colors">Bioinformatics Projects</a></li>
-          <li><a href="#research" class="hover:text-white transition-colors">MD Plots &amp; 3D Models</a></li>
-          <li><a href="#education" class="hover:text-white transition-colors">Education &amp; Trainings</a></li>
-          <li><a href="#skills" class="hover:text-white transition-colors">Skills &amp; Databases</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4 class="font-semibold text-sm uppercase tracking-wider text-amber-400 font-mono-tag mb-3">Connect</h4>
-        <ul class="space-y-2 text-sm text-stone-300">
-          <li><a href="mailto:hussunbano2021@gmail.com" class="hover:text-white underline decoration-amber-400/50">hussunbano2021@gmail.com</a></li>
-          <li><a href="https://www.linkedin.com/in/hussun-bano-b21a7a2a6" target="_blank" rel="noopener noreferrer" class="hover:text-white underline decoration-amber-400/50">LinkedIn Profile</a></li>
-          <li><a href="https://github.com/hussuncode" target="_blank" rel="noopener noreferrer" class="hover:text-white underline decoration-amber-400/50">GitHub (@hussuncode)</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="border-t border-emerald-900/60 py-4 text-center text-xs text-stone-400">
-      &copy; 2026 Hussun Bano. Built with Tailwind CSS &amp; DaisyUI.
-    </div>
+  <footer class="border-t border-stone-200 dark:border-emerald-950 py-8 text-center text-xs opacity-60">
+    &copy; 2026 Hussun Bano &middot; Designed and built by me with Tailwind CSS &amp; DaisyUI
   </footer>
 
-  <!-- Image Lightbox Modal -->
+  <!-- Lightbox -->
   <dialog id="image-modal" class="modal">
     <div class="modal-box max-w-4xl">
-      <form method="dialog">
-        <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2" aria-label="Close modal">&times;</button>
-      </form>
+      <form method="dialog"><button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2" aria-label="Close">&times;</button></form>
       <img id="modal-img" src="" alt="" class="w-full max-h-[75vh] object-contain rounded-lg bg-white" />
       <p id="modal-caption" class="pt-3 text-sm font-medium text-center"></p>
     </div>
-    <form method="dialog" class="modal-backdrop">
-      <button>close</button>
-    </form>
+    <form method="dialog" class="modal-backdrop"><button>close</button></form>
   </dialog>
 
   <script>
+    /* ---------- Theme toggle ---------- */
     const html = document.documentElement;
-    const toggleBtn = document.getElementById('theme-toggle');
     const sunIcon = document.getElementById('sun-icon');
     const moonIcon = document.getElementById('moon-icon');
-
     function applyTheme(theme) {
       html.setAttribute('data-theme', theme);
-      if (theme === 'dark') {
-        html.classList.add('dark');
-        sunIcon.classList.remove('hidden');
-        moonIcon.classList.add('hidden');
-      } else {
-        html.classList.remove('dark');
-        sunIcon.classList.add('hidden');
-        moonIcon.classList.remove('hidden');
-      }
+      html.classList.toggle('dark', theme === 'dark');
+      sunIcon.classList.toggle('hidden', theme !== 'dark');
+      moonIcon.classList.toggle('hidden', theme === 'dark');
       localStorage.setItem('theme', theme);
     }
-
-    const savedTheme = localStorage.getItem('theme') || 'light';
-    applyTheme(savedTheme);
-
-    toggleBtn.addEventListener('click', () => {
-      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      applyTheme(next);
+    applyTheme(localStorage.getItem('theme') || 'light');
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     });
 
+    /* ---------- Navbar: transparent over hero, solid after ---------- */
+    const navbar = document.getElementById('navbar');
+    const navLinks = navbar.querySelectorAll('.nav-link');
+    function updateNav() {
+      const solid = window.scrollY > window.innerHeight * 0.75;
+      navbar.classList.toggle('bg-white/90', solid);
+      navbar.classList.toggle('dark:bg-[#13201D]/90', solid);
+      navbar.classList.toggle('backdrop-blur', solid);
+      navbar.classList.toggle('shadow-sm', solid);
+      navLinks.forEach(el => {
+        el.classList.toggle('text-white', !solid);
+        el.classList.toggle('text-stone-200', !solid && el.tagName === 'UL');
+        el.classList.toggle('text-stone-800', solid);
+        el.classList.toggle('dark:text-stone-100', solid);
+      });
+    }
+    window.addEventListener('scroll', updateNav, { passive: true });
+    updateNav();
+
+    /* ---------- Lightbox ---------- */
     function openImageModal(src, caption) {
-      const modal = document.getElementById('image-modal');
       const img = document.getElementById('modal-img');
-      const cap = document.getElementById('modal-caption');
-      img.src = src;
-      img.alt = caption;
-      cap.textContent = caption;
-      modal.showModal();
+      img.src = src; img.alt = caption;
+      document.getElementById('modal-caption').textContent = caption;
+      document.getElementById('image-modal').showModal();
     }
 
-    function filterProjects(category) {
-      const cards = document.querySelectorAll('.project-card');
-      cards.forEach(card => {
-        if (category === 'all' || card.dataset.category === category) {
-          card.classList.remove('hidden');
-        } else {
-          card.classList.add('hidden');
+    /* ---------- Scroll reveal ---------- */
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ---------- Typewriter ---------- */
+    const phrases = ['how proteins move.', 'how drugs find their targets.', 'what tumors hide in their DNA.', 'biology with Python.'];
+    const typedEl = document.getElementById('typed');
+    if (reduceMotion) {
+      typedEl.textContent = phrases[0];
+    } else {
+      let p = 0, i = 0, deleting = false;
+      (function type() {
+        const word = phrases[p];
+        typedEl.textContent = word.slice(0, i);
+        if (!deleting && i < word.length) { i++; setTimeout(type, 65); }
+        else if (!deleting) { deleting = true; setTimeout(type, 1600); }
+        else if (i > 0) { i--; setTimeout(type, 30); }
+        else { deleting = false; p = (p + 1) % phrases.length; setTimeout(type, 300); }
+      })();
+    }
+
+    /* ---------- Rotating 3D DNA helix ---------- */
+    const canvas = document.getElementById('helix');
+    const ctx = canvas.getContext('2d');
+    let W = 0, H = 0, t = 0, running = true;
+    const dust = Array.from({ length: 60 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.5 + 0.3, s: Math.random() * 0.0004 + 0.0001 }));
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = canvas.clientWidth; H = canvas.clientHeight;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+
+      // floating particles
+      dust.forEach(d => {
+        d.y -= d.s; if (d.y < 0) d.y = 1;
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.35)';
+        ctx.beginPath(); ctx.arc(d.x * W, d.y * H, d.r, 0, Math.PI * 2); ctx.fill();
+      });
+
+      const mobile = W < 900;
+      const cx = mobile ? W * 0.5 : W * 0.74;
+      const amp = Math.min(mobile ? W * 0.28 : W * 0.11, 170);
+      const n = 34;
+      const top = H * 0.06, span = H * 0.88;
+      const alphaScale = mobile ? 0.35 : 1;
+
+      const points = [];
+      for (let k = 0; k < n; k++) {
+        const y = top + (k / (n - 1)) * span;
+        const a = k * 0.42 + t;
+        const tilt = Math.sin(t * 0.5 + k * 0.05) * 18;
+        points.push({
+          y,
+          x1: cx + Math.sin(a) * amp + tilt, z1: Math.cos(a),
+          x2: cx + Math.sin(a + Math.PI) * amp + tilt, z2: Math.cos(a + Math.PI)
+        });
+      }
+
+      // backbones
+      [['x1', 'z1', '245,158,11'], ['x2', 'z2', '52,211,153']].forEach(([xk, zk, rgb]) => {
+        for (let k = 0; k < n - 1; k++) {
+          const p = points[k], q = points[k + 1];
+          const depth = (p[zk] + q[zk]) / 2;
+          ctx.strokeStyle = `rgba(${rgb},${(0.15 + 0.35 * (depth + 1) / 2) * alphaScale})`;
+          ctx.lineWidth = 1.5 + depth;
+          ctx.beginPath(); ctx.moveTo(p[xk], p.y); ctx.lineTo(q[xk], q.y); ctx.stroke();
         }
       });
 
-      const buttons = document.querySelectorAll('#project-filters button');
-      buttons.forEach(btn => {
-        if (btn.dataset.filter === category) {
-          btn.className = 'btn btn-sm bg-[#132A24] text-white border-none';
-        } else {
-          btn.className = 'btn btn-sm btn-outline border-stone-300';
-        }
+      // base-pair rungs and nucleotides
+      points.forEach(p => {
+        ctx.strokeStyle = `rgba(255,255,255,${(0.05 + 0.1 * (Math.max(p.z1, p.z2))) * alphaScale})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(p.x1, p.y); ctx.lineTo(p.x2, p.y); ctx.stroke();
+
+        [[p.x1, p.z1, '245,158,11'], [p.x2, p.z2, '52,211,153']].forEach(([x, z, rgb]) => {
+          const r = 2.5 + 2.5 * (z + 1) / 2;
+          const a = (0.35 + 0.65 * (z + 1) / 2) * alphaScale;
+          ctx.fillStyle = `rgba(${rgb},${a})`;
+          ctx.shadowColor = `rgba(${rgb},${a})`;
+          ctx.shadowBlur = z > 0.3 ? 12 : 0;
+          ctx.beginPath(); ctx.arc(x, p.y, r, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.shadowBlur = 0;
       });
+
+      if (!reduceMotion && running) { t += 0.012; requestAnimationFrame(draw); }
     }
+
+    resize();
+    window.addEventListener('resize', () => { resize(); if (reduceMotion) draw(); });
+    // pause the animation when the hero is off-screen to save battery
+    new IntersectionObserver(([e]) => {
+      const wasRunning = running;
+      running = e.isIntersecting;
+      if (running && !wasRunning && !reduceMotion) requestAnimationFrame(draw);
+    }).observe(canvas);
+    draw();
   </script>
 </body>
 </html>
